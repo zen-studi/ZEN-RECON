@@ -1,0 +1,16 @@
+#!/bin/bash
+clear
+echo "ZEN RECON V1.0"
+
+echo "1. Single Target Scan"
+echo "2. Multi Target Scan"
+echo "3. Update Tools"
+echo "0. Exit"
+read -p "Choose: " opt
+
+if [ "$opt" = "1" ]; then
+    read -p "Target domain: " target
+    bash modules/recon.sh $target
+    bash modules/vuln.sh $target
+    bash modules/report.sh $target
+fi
